@@ -642,11 +642,17 @@ async def main(plc_connections, alpha_file, beta_file, offset_mode=False, *, ste
                 for axis_state in all_axis_states
             ]
 
+            def _to_original_step(completed: int) -> int:
+                """범위 내 completed_step → 원본 전체 기준 스텝 번호로 변환."""
+                if selected_steps is not None and 1 <= completed <= len(selected_steps):
+                    return selected_steps[completed - 1]
+                return completed
+
             step_status_parts = [
                 (
                     f"{snapshot['plc_name']}:"
-                    f"{snapshot['completed_step']}/{total_steps}"
-                    f"(Target Step {snapshot['allowed_step']})"
+                    f"{_to_original_step(snapshot['completed_step'])}/{original_total_steps}"
+                    f"(Target Step {_to_original_step(snapshot['allowed_step'])})"
                 )
                 for snapshot in snapshot_results
             ]
@@ -703,11 +709,15 @@ async def main(plc_connections, alpha_file, beta_file, offset_mode=False, *, ste
                     )
                 print()
 
+                _err_stopped_at = max(completed_steps.values()) if completed_steps else 0
+                _err_stopped_at_orig = (_to_original_step(_err_stopped_at)
+                                        if selected_steps is not None else _err_stopped_at)
                 result = {
                     "status": "error",
                     "message": (
                         "구동 중 축 에러가 발생하여 "
-                        "전체 PLC에 정지를 요청했습니다."
+                        f"전체 PLC에 정지를 요청했습니다. "
+                        f"(정지 스텝: {_err_stopped_at_orig}/{original_total_steps})"
                     ),
                     "data": {
                         "direction": motion_direction,
@@ -803,18 +813,23 @@ async def main(plc_connections, alpha_file, beta_file, offset_mode=False, *, ste
 
                 
 
+                _stopped_at = max(completed_steps.values()) if completed_steps else 0
+                _stopped_at_orig = (_to_original_step(_stopped_at)
+                                    if selected_steps is not None else _stopped_at)
                 if stop_result["failed_plcs"]:
                     stop_status = "error"
                     stop_message = (
                         "사용자의 Stop 요청은 감지되었지만 "
                         "일부 PLC에 Stop 명령 재전송이 실패하여 "
-                        "전체 PLC의 정지를 보장할 수 없습니다."
+                        f"전체 PLC의 정지를 보장할 수 없습니다. "
+                        f"(정지 스텝: {_stopped_at_orig}/{original_total_steps})"
                     )
                 else:
                     stop_status = "stopped"
                     stop_message = (
                         "사용자의 Stop 요청으로 전체 PLC의 "
-                        "경로 구동이 중간에 중단되었습니다."
+                        f"경로 구동이 중간에 중단되었습니다. "
+                        f"(정지 스텝: {_stopped_at_orig}/{original_total_steps})"
                     )
 
                 result = {
@@ -938,11 +953,15 @@ async def main(plc_connections, alpha_file, beta_file, offset_mode=False, *, ste
                         timeout=5.0
                     )
 
+                _timeout_from = (_to_original_step(last_allowed_step - 1)
+                                 if selected_steps is not None else last_allowed_step - 1)
+                _timeout_to   = (_to_original_step(last_allowed_step)
+                                 if selected_steps is not None else last_allowed_step)
                 result = {
                     "status": "fail",
                     "message": (
-                        f"Step {last_allowed_step - 1}에서 "
-                        f"Step {last_allowed_step}로 이동 중 "
+                        f"Step {_timeout_from}/{original_total_steps}에서 "
+                        f"Step {_timeout_to}/{original_total_steps}로 이동 중 "
                         f"{step_timeout}초 동안 완료되지 않아 "
                         f"전체 PLC를 정지했습니다."
                     ),
@@ -1027,13 +1046,11 @@ async def main(plc_connections, alpha_file, beta_file, offset_mode=False, *, ste
             for axis_state in all_axis_states
         }
 
-        _disp_from = step_from if step_from is not None else 1
-        _disp_to   = step_to   if step_to   is not None else original_total_steps
         result = {
             "status": "success",
             "message": (
                 "PLC1과 PLC2의 모든 구동 대상 포지셔너가 "
-                f"경로 구동을 완료했습니다. ({_disp_from}->{_disp_to} step)"
+                "경로 구동을 완료했습니다."
             ),
             "data": {
                 "direction": motion_direction,
