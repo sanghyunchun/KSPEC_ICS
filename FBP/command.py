@@ -114,6 +114,7 @@ async def _identify_execute(FBP_server,cmd):
     if func in ('fbpmoveall', 'fbpmoverange', 'fbpinitial', 'fbpinitial_from_stop'):
         try:
             motion_paths = loaded_motion_paths()
+            print(f"[{func}] 경로 파일: alpha={motion_paths['alpha_file']}, beta={motion_paths['beta_file']}")
         except ValueError as error:
             await send_fbp_response(FBP_server, func=func, process='Done',
                                     status='fail', message=str(error))
@@ -380,6 +381,7 @@ async def _identify_execute(FBP_server,cmd):
                 message=comment, fbp_state='assign'
             )
             return
+        print(f"[fbpoffset] 오프셋 파일: alpha={alpha_file}, beta={beta_file}")
 
         await send_fbp_response(
             FBP_server,
