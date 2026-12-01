@@ -831,8 +831,8 @@ class script():
         while True:
             print('Telescope is slewing......')
             logging('Telescope is slewing.....', level='receive')
-        #    r=redis.Redis(host='192.168.15.121',port=6379,decode_responses=True)     # Set IP address of KMTNet redis server
-            r=redis.Redis(host='127.0.0.1',port=6379,decode_responses=True)     # For simulation. Remove or comment in real observation
+            r=redis.Redis(host='192.168.15.121',port=6379,decode_responses=True)     # Set IP address of KMTNet redis server
+        #    r=redis.Redis(host='127.0.0.1',port=6379,decode_responses=True)     # For simulation. Remove or comment in real observation
 
             value=r.get('dome_error')
         #    print(value)                                                        # Remove or comment in real observation
