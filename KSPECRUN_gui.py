@@ -2450,6 +2450,10 @@ class MainWindow(QMainWindow):
             self.logging(f'Exposure not started: {e}', level='error')
             return
 
+        # lineEdit_Target에 값이 있으면 우선 사용, 없으면 self.object, 둘 다 없으면 TileID
+        target_text = self.ui.lineEdit_Target.text().strip()
+        if target_text:
+            self.object = target_text
         if self.object in (None, '', 'None'):
             self.object = self.TileID
 
@@ -2635,6 +2639,10 @@ class MainWindow(QMainWindow):
 
         if not self.sync_script_observation_context():
             return
+
+        # Single Mode 필드 초기화
+        self.ui.lineEdit_ra_2.clear()
+        self.ui.lineEdit_dec_2.clear()
 
         await handle_script(f'runobs',scriptrun=self.scriptrun,logging=self.logging)
 
@@ -2879,6 +2887,18 @@ class MainWindow(QMainWindow):
             self.dec = self.ui.lineEdit_dec_2.text()
 
         self.sync_queue_mode()
+
+        # Queue Mode 필드 초기화
+        self.ui.lineEdit_ra_1.clear()
+        self.ui.lineEdit_dec_1.clear()
+        self.ui.lineEdit_TileID.clear()
+        self.ui.lineEdit_exp_time_1.clear()
+        self.ui.lineEdit_n_exp_1.clear()
+        self.ui.lineEdit_CProj.clear()
+        self.ui.lineEdit_CTile.clear()
+        self.TileID = None
+        self.project = None
+        self.object = None
 
         messagetcs = 'KSPEC>TC ' + 'tmradec ' + self.ra +' '+ self.dec
         self.logging(f'Slew Telescope to RA={self.ra}, DEC={self.dec}.', level='send')

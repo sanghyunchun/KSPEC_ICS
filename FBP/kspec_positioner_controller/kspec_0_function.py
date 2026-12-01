@@ -335,6 +335,34 @@ async def activate_and_play_all_plcs():
     # [XAE 직접 방식 - 현재 활성화됨]
     # TwinCAT XAE에서 이미 Activate/Login/Play가 완료된 상태를 가정합니다.
     # 각 PLC의 gSystemReady 상태만 확인하여 준비 여부를 반환합니다.
+
+    # PLC 상태 머신 강제 초기화 (Stop 기록, 에러 상태 등 클리어)
+    print("TwinCAT XAE 직접 방식: PLC 상태 초기화 및 gSystemReady 상태 확인합니다.")
+
+    def force_reset_plc_sync(plc_name: str, ams_net_id: str) -> None:
+        """gForceReset=TRUE를 써서 PLC 상태 머신을 강제 초기화한다."""
+        plc_conn = None
+        try:
+            plc_conn = pyads.Connection(ams_net_id, pyads.PORT_TC3PLC1)
+            plc_conn.open()
+            plc_conn.write_by_name("GVL.gForceReset", True, pyads.PLCTYPE_BOOL)
+            time.sleep(0.3)  # PLC가 처리할 시간 대기
+            print(f"[{plc_name}] PLC 상태 머신 강제 초기화 완료.")
+        except Exception as e:
+            print(f"[{plc_name}] PLC 강제 초기화 중 에러 (무시하고 계속): {e}")
+        finally:
+            if plc_conn is not None:
+                try:
+                    plc_conn.close()
+                except Exception:
+                    pass
+
+    await asyncio.gather(
+        asyncio.to_thread(force_reset_plc_sync, "PLC1", PLC1_AMS_NET_ID),
+        asyncio.to_thread(force_reset_plc_sync, "PLC2", PLC2_AMS_NET_ID),
+        return_exceptions=True,
+    )
+
     print("TwinCAT XAE 직접 방식: gSystemReady 상태만 확인합니다.")
 
     def check_system_ready_sync(plc_name: str, ams_net_id: str) -> dict:

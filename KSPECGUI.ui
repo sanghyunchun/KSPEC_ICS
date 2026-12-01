@@ -2083,7 +2083,7 @@
          </sizepolicy>
         </property>
         <property name="currentIndex">
-         <number>0</number>
+         <number>1</number>
         </property>
         <widget class="QWidget" name="tab_queue">
          <attribute name="title">
@@ -2235,6 +2235,12 @@
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
+             </property>
              <property name="readOnly">
               <bool>true</bool>
              </property>
@@ -2266,6 +2272,12 @@
                <horstretch>0</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
              </property>
              <property name="readOnly">
               <bool>true</bool>
@@ -2299,6 +2311,12 @@
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
+             </property>
              <property name="readOnly">
               <bool>true</bool>
              </property>
@@ -2331,6 +2349,12 @@
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
+             </property>
              <property name="readOnly">
               <bool>true</bool>
              </property>
@@ -2362,6 +2386,12 @@
                <horstretch>0</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
              </property>
              <property name="readOnly">
               <bool>true</bool>
@@ -2685,38 +2715,17 @@
          <attribute name="title">
           <string>Simple Mode</string>
          </attribute>
-         <widget class="QLabel" name="label">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>5</y>
-            <width>221</width>
-            <height>31</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>14</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-            <strikeout>false</strikeout>
-           </font>
-          </property>
-          <property name="text">
-           <string>Simple Observation</string>
-          </property>
-         </widget>
          <widget class="QWidget" name="formLayoutWidget">
           <property name="geometry">
            <rect>
             <x>0</x>
-            <y>50</y>
+            <y>10</y>
             <width>271</width>
-            <height>231</height>
+            <height>271</height>
            </rect>
           </property>
           <layout class="QFormLayout" name="formLayout">
-           <item row="0" column="0">
+           <item row="1" column="0">
             <widget class="QLabel" name="label_ra_2">
              <property name="font">
               <font>
@@ -2732,13 +2741,19 @@
              </property>
             </widget>
            </item>
-           <item row="0" column="1">
+           <item row="1" column="1">
             <widget class="QLineEdit" name="lineEdit_ra_2">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                <horstretch>0</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
              </property>
              <property name="text">
               <string/>
@@ -2751,7 +2766,7 @@
              </property>
             </widget>
            </item>
-           <item row="1" column="0">
+           <item row="2" column="0">
             <widget class="QLabel" name="label_dec_2">
              <property name="font">
               <font>
@@ -2767,13 +2782,19 @@
              </property>
             </widget>
            </item>
-           <item row="1" column="1">
+           <item row="2" column="1">
             <widget class="QLineEdit" name="lineEdit_dec_2">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                <horstretch>0</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
              </property>
              <property name="text">
               <string/>
@@ -2786,7 +2807,7 @@
              </property>
             </widget>
            </item>
-           <item row="2" column="0">
+           <item row="3" column="0">
             <widget class="QLabel" name="label_obs_type_2">
              <property name="font">
               <font>
@@ -2802,7 +2823,7 @@
              </property>
             </widget>
            </item>
-           <item row="2" column="1">
+           <item row="3" column="1">
             <widget class="QComboBox" name="obstype">
              <item>
               <property name="text">
@@ -2831,7 +2852,7 @@
              </item>
             </widget>
            </item>
-           <item row="3" column="0">
+           <item row="4" column="0">
             <widget class="QLabel" name="label_exp_time_2">
              <property name="font">
               <font>
@@ -2847,13 +2868,19 @@
              </property>
             </widget>
            </item>
-           <item row="3" column="1">
+           <item row="4" column="1">
             <widget class="QLineEdit" name="lineEdit_exp_time_2">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                <horstretch>0</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
              </property>
              <property name="text">
               <string/>
@@ -2863,7 +2890,7 @@
              </property>
             </widget>
            </item>
-           <item row="4" column="0">
+           <item row="5" column="0">
             <widget class="QLabel" name="label_num_exp_2">
              <property name="font">
               <font>
@@ -2879,13 +2906,19 @@
              </property>
             </widget>
            </item>
-           <item row="4" column="1">
+           <item row="5" column="1">
             <widget class="QLineEdit" name="lineEdit_n_exp_2">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                <horstretch>0</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
              </property>
              <property name="text">
               <string/>
@@ -2895,7 +2928,7 @@
              </property>
             </widget>
            </item>
-           <item row="5" column="0">
+           <item row="6" column="0">
             <widget class="QLabel" name="label_obs_status_2">
              <property name="font">
               <font>
@@ -2911,7 +2944,7 @@
              </property>
             </widget>
            </item>
-           <item row="5" column="1">
+           <item row="6" column="1">
             <widget class="QProgressBar" name="progressBar_svc_2">
              <property name="font">
               <font>
@@ -2923,6 +2956,47 @@
              </property>
              <property name="value">
               <number>24</number>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_Target">
+             <property name="font">
+              <font>
+               <family>Arial</family>
+               <pointsize>14</pointsize>
+               <weight>50</weight>
+               <bold>false</bold>
+               <strikeout>false</strikeout>
+              </font>
+             </property>
+             <property name="text">
+              <string>Target :</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEdit_Target">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+               <strikeout>false</strikeout>
+              </font>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+             <property name="readOnly">
+              <bool>false</bool>
+             </property>
+             <property name="placeholderText">
+              <string>ex) M31</string>
              </property>
             </widget>
            </item>
@@ -16546,7 +16620,7 @@
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>12</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -16686,7 +16760,7 @@
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>13</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -16753,7 +16827,7 @@
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>13</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -16913,6 +16987,9 @@ STOP</string>
            <width>113</width>
            <height>30</height>
           </rect>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
          </property>
          <property name="readOnly">
           <bool>true</bool>
@@ -17317,7 +17394,7 @@ restart</string>
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>12</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -17390,7 +17467,7 @@ restart</string>
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>12</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -17437,7 +17514,7 @@ restart</string>
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>12</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -17510,7 +17587,7 @@ restart</string>
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>12</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -17523,7 +17600,7 @@ restart</string>
           <set>Qt::AlignCenter</set>
          </property>
          <property name="placeholderText">
-          <string>default 5</string>
+          <string>ex) 5</string>
          </property>
         </widget>
         <widget class="QLabel" name="label_GFA_exptime">
@@ -17582,7 +17659,7 @@ restart</string>
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>12</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -17595,7 +17672,7 @@ restart</string>
           <set>Qt::AlignCenter</set>
          </property>
          <property name="placeholderText">
-          <string>default 0</string>
+          <string>ex) 0</string>
          </property>
         </widget>
         <widget class="QPushButton" name="pushbtn_GFArun">
@@ -17695,7 +17772,7 @@ restart</string>
          <property name="font">
           <font>
            <family>Sans Serif</family>
-           <pointsize>10</pointsize>
+           <pointsize>12</pointsize>
            <weight>50</weight>
            <bold>false</bold>
            <strikeout>false</strikeout>
@@ -17708,7 +17785,7 @@ restart</string>
           <set>Qt::AlignCenter</set>
          </property>
          <property name="placeholderText">
-          <string>default 1</string>
+          <string>ex) 1</string>
          </property>
         </widget>
        </widget>
@@ -18594,6 +18671,13 @@ restart</string>
          <height>30</height>
         </rect>
        </property>
+       <property name="font">
+        <font>
+         <pointsize>13</pointsize>
+         <weight>75</weight>
+         <bold>true</bold>
+        </font>
+       </property>
       </widget>
       <widget class="QLabel" name="label_step_from">
        <property name="geometry">
@@ -18625,6 +18709,13 @@ restart</string>
          <width>71</width>
          <height>30</height>
         </rect>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>13</pointsize>
+         <weight>75</weight>
+         <bold>true</bold>
+        </font>
        </property>
       </widget>
       <widget class="QLabel" name="label_step_to">
