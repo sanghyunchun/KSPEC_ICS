@@ -2804,11 +2804,37 @@ class MainWindow(QMainWindow):
     ### Real survey Observation ####    
         calibration_plan = re.fullmatch(r'Calib_obsplan_(?:\d{8}|YYYYMMDD)\.txt', filename) is not None
         self.calibration_plan = calibration_plan
-        self.tilemsg,self.objmsg,self.motionmsg1,self.motionmsg2=sciobs.loadtile(
-            self.TileID, invert_motion_angles=True,
-            zenith_angle_override=0.0 if calibration_plan else None,
-        )
-        self.ra, self.dec=self.convert_to_sexagesimal(sciobs.ra,sciobs.dec)
+
+        # 1) Tile 위치 (RA/DEC) - info.txt에서 읽음
+        try:
+            self.tilemsg = sciobs.load_tilepos()
+            self.ra, self.dec = self.convert_to_sexagesimal(sciobs.ra, sciobs.dec)
+        except Exception as e:
+            self.logging(f'Tile 위치 로드 실패: {e}', level='error')
+            self.tilemsg = None
+            self.ra, self.dec = None, None
+
+        # 2) 천체 정보 (assign.txt) - MTL용
+        try:
+            zenith_override = 0.0 if calibration_plan else None
+            self.objmsg = sciobs.load_target(zenith_angle_override=zenith_override)
+        except Exception as e:
+            self.logging(f'assign.txt 로드 실패: {e}', level='error')
+            self.objmsg = None
+
+        # 3) 경로 정보 (path.txt) - FBP용
+        try:
+            self.motionmsg1, self.motionmsg2 = sciobs.load_motion(invert_angles=True)
+        except Exception as e:
+            self.logging(f'path.txt 로드 실패: {e}', level='error')
+            self.motionmsg1, self.motionmsg2 = None, None
+
+        # GUI 필드 업데이트 (읽은 정보만 표시)
+        self.ui.lineEdit_TileID.setText(f'{self.TileID}')
+        self.ui.lineEdit_ra_1.setText(f'{self.ra}' if self.ra else '')
+        self.ui.lineEdit_dec_1.setText(f'{self.dec}' if self.dec else '')
+        self.ui.lineEdit_exp_time_1.setText(f'{self.expT}')
+        self.ui.lineEdit_n_exp_1.setText(f'{self.obsnum}')
 
         self.scriptrun.configure_cordinate(
             self.project,
@@ -2820,12 +2846,6 @@ class MainWindow(QMainWindow):
             self.expT,
             object_name=self.object,
         )
-
-        self.ui.lineEdit_TileID.setText(f'{self.TileID}')
-        self.ui.lineEdit_ra_1.setText(f'{self.ra}')
-        self.ui.lineEdit_dec_1.setText(f'{self.dec}')
-        self.ui.lineEdit_exp_time_1.setText(f'{self.expT}')
-        self.ui.lineEdit_n_exp_1.setText(f'{self.obsnum}')
 
     def reload_img(self,filename):
         rawdir='/media/shyunc/DATA/KSpec/RAWDATA/'
