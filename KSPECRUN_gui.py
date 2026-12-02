@@ -2835,6 +2835,8 @@ class MainWindow(QMainWindow):
         self.ui.lineEdit_dec_1.setText(f'{self.dec}' if self.dec else '')
         self.ui.lineEdit_exp_time_1.setText(f'{self.expT}')
         self.ui.lineEdit_n_exp_1.setText(f'{self.obsnum}')
+        self.ui.lineEdit_CProj.setText(f'{self.project}')
+        self.ui.lineEdit_CTile.setText(f'{self.TileID}')
 
         self.scriptrun.configure_cordinate(
             self.project,
