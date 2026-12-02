@@ -1019,6 +1019,10 @@ class MainWindow(QMainWindow):
         if category == "spec" and spec_queue() == "ISOPLANE":
             try:
                 parsed = json.loads(make_speciso_command(message))
+                # lineEdit_Target에 값이 있으면 self.object에 반영
+                target_text = self.ui.lineEdit_Target.text().strip()
+                if target_text:
+                    self.object = target_text
                 header = make_frame_header(
                     parsed, night=self.dir_name or self.obsdate, project=self.project,
                     tile_id=self.TileID, object_name=self.object,
